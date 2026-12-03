@@ -38,7 +38,7 @@ export class SendlixTransport implements Transport {
 
         input.on('end', () => {
             try {
-                const chunk = Buffer.concat(chunks);
+                const chunk = Buffer.concat(chunks.map(data => new Uint8Array(data)));
                 this.client.sendEmlEmail(chunk)
                     .then((response: any) => {
                         callback(null, {
