@@ -20,7 +20,7 @@ import { Client } from "./Client";
  * @typedef {("ABORT"|string)} FailHandling
  * Keys of FailureHandler enum, e.g. "ABORT".
  */
-type FailHandling = keyof typeof FailureHandler;
+export type FailHandling = keyof typeof FailureHandler;
 
 /**
  * Recipient email value
@@ -29,7 +29,7 @@ type FailHandling = keyof typeof FailureHandler;
  * @property {string} email - The email address (when using object form)
  * @property {string} [name] - Optional display name (object form only)
  */
-type EmailData =
+export type EmailData =
   | {
     email: string;
     name?: string;
@@ -43,7 +43,7 @@ type EmailData =
  * @property {EmailData} email - Recipient email as string or object with optional name
  * @property {Object.<string,string>} [substitutions] - Optional key-value substitutions available in templates
  */
-type EmailRecord = {
+export type EmailRecord = {
   email: EmailData;
   substitutions?: Record<string, string>;
 };

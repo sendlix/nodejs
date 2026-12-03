@@ -21,12 +21,11 @@ const {
  * Image attachment configuration
  *
  * !Sendlix Plus feature
- * @typedef {Object} Images
  * @property {string} placeholder - Placeholder string in the email content to be replaced by the image
  * @property {ArrayBuffer} data - Binary data of the image
  * @property {"PNG" | "JPG" | "GIF"} type - Type of the image
  */
-type Images = {
+export type Images = {
   placeholder: string;
   data: ArrayBuffer | Uint8Array;
   type: keyof typeof MimeType;
@@ -34,16 +33,14 @@ type Images = {
 
 /**
  * Response type for the email sending operation
- * @typedef {Object} SendEmailResponse
  * @property {string[]} messageList - List of the email messages ids sent
  */
-type Response = {
+export type Response = {
   messageList: string[];
 };
 
 /**
  * Configuration object for sending an email
- * @typedef {Object} mailOption
  * @property {EmailAddress} from - Sender email address and optional name
  * @property {EmailAddress[]} to - List of recipient email addresses
  * @property {EmailAddress[]} [cc] - Optional list of CC recipients
@@ -56,7 +53,7 @@ type Response = {
  * @property {boolean} [tracking] - Optional flag for tracking links in the email
  * @property {Images[]} [images] - Optional list of images to embed in the email
  */
-type mailOption = {
+export type mailOption = {
   from: EmailAddress;
   to: EmailAddress[];
   cc?: EmailAddress[];
@@ -72,7 +69,6 @@ type mailOption = {
 
 /**
  * Email content type
- * @typedef {Object} EmailContent
  * @property {string} from - Sender email address
  * @property {string} subject - Subject of the email
  * @property {string} category - Optional category for the email
@@ -80,7 +76,7 @@ type mailOption = {
  * @property {string} [text] - Optional plain text content of the email
  * @property {boolean} [tracking] - Optional flag for tracking links in the email
  **/
-type GroupMailData = {
+export type GroupMailData = {
   from: EmailAddress;
   groupId: string;
   subject: string;
@@ -93,11 +89,10 @@ type GroupMailData = {
 
 /**
  * Email address with optional display name
- * @typedef {Object} EmailAddress
  * @property {string} email - The email address
  * @property {string} [name] - Optional display name
  */
-type EmailAddress =
+export type EmailAddress =
   | {
     email: string;
     name?: string;
@@ -106,12 +101,11 @@ type EmailAddress =
 
 /**
  * Additional options for sending emails
- * @typedef {Object} AdditionalEmailOptions
  * @property {Attachment[]} [attachments] - Optional list of email attachments
  * @property {string} [category] - Optional category for the email
  * @property {Date} [send_at] - Optional scheduled send time
  */
-type AdditionalEmailOptions = {
+export type AdditionalEmailOptions = {
   attachments?: Attachment[];
   category?: string;
   send_at?: Date;
@@ -119,13 +113,12 @@ type AdditionalEmailOptions = {
 
 /**
  * Email attachment configuration
- * @typedef {Object} Attachment
  * @property {string} contentURL - URL or path to the attachment content
  * @property {string} filename - Name of the file shown to recipients
  * @property {string} [contentType] - Optional MIME type
  * @property {string} [contentDisposition] - Optional content disposition (inline/attachment)
  */
-type Attachment = {
+export type Attachment = {
   contentURL: string;
   filename: string;
   contentType?: string;

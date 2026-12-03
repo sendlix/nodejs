@@ -3,6 +3,7 @@ import { Auth } from "../auth/auth";
 import { IAuth } from "../auth/IAuth";
 
 export abstract class Client<T extends typeof grpc.Client> {
+  /** @ignore */
   protected client: InstanceType<T>;
 
   constructor(auth: IAuth | string | undefined, client: T) {
